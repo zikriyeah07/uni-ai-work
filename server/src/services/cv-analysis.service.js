@@ -43,7 +43,7 @@ export function validateCvRequest(body = {}) {
   return { fileName: fileName.trim(), mimeType, base64, bytes, text, targetRole: targetRole.trim() };
 }
 
-async function extractPdfText(bytes) {
+export async function extractPdfText(bytes) {
   try {
     const parsed = await pdfParse(bytes);
     const text = typeof parsed?.text === 'string' ? parsed.text.replace(/\0/g, '').trim() : '';

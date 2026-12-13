@@ -11,6 +11,10 @@ const Settings = lazy(() => import('./pages/Settings.jsx'));
 const CvChecker = lazy(() => import('../../ai-cv-cheker/client/CvChecker.jsx'));
 const RoadmapGenerator = lazy(() => import('../../ai-road-map-generator/client/RoadmapGenerator.jsx'));
 
+function NotebookLLM() {
+  return <iframe title="Notebook LLM" src="/notebook-llm/" style={{ display: 'block', width: '100%', height: '100vh', border: 0 }} />;
+}
+
 function Workspace({ children }) { return <AppShell>{children}</AppShell>; }
 
 export default function App() {
@@ -20,6 +24,7 @@ export default function App() {
       <Route path="/" element={<ProjectHub />} />
       <Route path="/cv-checker" element={<CvChecker />} />
       <Route path="/roadmap-generator" element={<RoadmapGenerator />} />
+      <Route path="/notebook-llm" element={<NotebookLLM />} />
       <Route path="/sitesense" element={<Landing />} />
       <Route path="/dashboard" element={<Workspace><Dashboard /></Workspace>} />
       <Route path="/scan" element={<Workspace><Scanner /></Workspace>} />

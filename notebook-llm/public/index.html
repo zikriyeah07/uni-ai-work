@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Ask questions about your course notes and get answers linked to their sources." />
+    <title>Notebook — study assistant</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Notebook navigation">
+        <a class="brand" href="/" aria-label="Notebook home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.75h12a1.5 1.5 0 0 1 1.5 1.5v14.1a.9.9 0 0 1-1.32.8L12 17.1l-6.18 3.05a.9.9 0 0 1-1.32-.8V5.25A1.5 1.5 0 0 1 6 3.75Z"/><path d="M8 7.5h8M8 11h8"/></svg></span>
+          <span>Notebook</span>
+        </a>
+        <div class="sidebar-heading"><span>YOUR NOTEBOOKS</span><button id="new-notebook" class="icon-button small" aria-label="Create notebook" title="Create notebook"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <nav id="notebook-list" class="notebook-list"></nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note"><span class="note-icon"><svg viewBox="0 0 24 24"><path d="M12 3.75 20.25 8.4v7.2L12 20.25 3.75 15.6V8.4L12 3.75Z"/><path d="m8.5 12.1 2.2 2.2 4.8-5"/></svg></span><div><strong>Your sources stay here</strong><p>Saved in this browser on your device.</p></div></div>
+          <div class="user-row"><span class="avatar">S</span><span class="user-name">Student workspace</span><span class="local-label">LOCAL</span></div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="breadcrumb"><span class="crumb-muted">Notebooks</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg><strong id="current-notebook-title">Machine learning basics</strong></div>
+          <div class="topbar-actions"><span id="mode-badge" class="mode-badge"><span class="mode-dot"></span><span id="mode-label">Checking connection</span></span><button id="mobile-sources" class="icon-button mobile-source-button" aria-label="Show sources"><svg viewBox="0 0 24 24"><path d="M5 4.75h14v14.5H5zM8 8h8M8 11.5h8M8 15h5"/></svg></button></div>
+        </header>
+
+        <div class="workspace">
+          <section class="chat-column" aria-label="Notebook chat">
+            <div class="chat-heading"><div><div class="eyebrow">STUDY SPACE</div><h1 id="welcome-title">Machine learning basics</h1><p id="source-count">Ask questions grounded in 1 source.</p></div><button id="add-source-header" class="button button-outline"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add source</span></button></div>
+            <div id="chat-scroll" class="chat-scroll">
+              <div id="welcome-card" class="welcome-card">
+                <div class="welcome-rule"><span>01</span><span>START WITH YOUR SOURCES</span></div>
+                <h2>What would you like to understand?</h2>
+                <p>Ask a question about the material in this notebook. Answers include citations you can open to check the source passage.</p>
+                <div id="suggestions" class="suggestions"></div>
+              </div>
+              <div id="messages" class="messages" aria-live="polite"></div>
+            </div>
+            <form id="question-form" class="composer">
+              <label for="question-input" class="sr-only">Ask about your sources</label>
+              <textarea id="question-input" rows="1" placeholder="Ask about your sources…" maxlength="2000" required></textarea>
+              <div class="composer-footer"><span id="composer-hint">Answers use only the material in this notebook.</span><button class="send-button" type="submit"><span>Ask</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></div>
+            </form>
+          </section>
+
+          <aside id="source-panel" class="source-panel" aria-label="Notebook sources">
+            <div class="source-panel-head"><div><div class="eyebrow">NOTEBOOK CONTENT</div><h2>Sources <span id="source-count-small">1</span></h2></div><button id="add-source-side" class="icon-button" aria-label="Add a source" title="Add a source"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+            <div id="source-list" class="source-list"></div>
+            <div id="source-preview" class="source-preview"></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="source-dialog" class="dialog">
+      <form id="source-form" method="dialog">
+        <div class="dialog-header"><div><div class="eyebrow">ADD TO NOTEBOOK</div><h2>Add a source</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <p class="dialog-intro">Add plain text or Markdown notes. Source text is saved in this browser.</p>
+        <label class="field-label" for="source-title">Source title</label><input id="source-title" name="title" placeholder="e.g. Week 4 lecture notes" maxlength="100" required />
+        <label class="field-label" for="source-file">Choose a PDF, .txt, or .md file</label><input id="source-file" name="file" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" />
+        <div class="field-divider"><span>OR PASTE TEXT</span></div>
+        <label class="field-label" for="source-text">Source text</label><textarea id="source-text" name="text" rows="8" placeholder="Paste lecture notes, an excerpt, or a reading summary…"></textarea>
+        <div id="source-error" class="form-error" role="alert"></div>
+        <div class="dialog-actions"><button type="button" class="button button-quiet" data-close-dialog>Cancel</button><button type="submit" class="button button-primary">Add source</button></div>
+      </form>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

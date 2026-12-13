@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { askNotebookQuestion, extractNotebookPdf } from '../../../notebook-llm/integration/notebook-llm.service.js';
 import { createScan } from '../controllers/scan.controller.js';
 import { analyzeCv, generateRoadmap } from '../controllers/ai.controller.js';
 import { DEFAULT_OPENROUTER_MODEL } from '../services/openrouter-client.js';
@@ -26,4 +27,10 @@ router.get('/health', (_req, res) => {
 router.post('/scan', createScan);
 router.post('/cv/analyze', analyzeCv);
 router.post('/roadmap/generate', generateRoadmap);
+router.post('/notebook-llm/ask', async (req, res, next) => {
+  try { res.json(await askNotebookQuestion(req.body)); } catch (error) { next(error); }
+});
+router.post('/notebook-llm/extract-pdf', async (req, res, next) => {
+  try { res.json(await extractNotebookPdf(req.body)); } catch (error) { next(error); }
+});
 export default router;

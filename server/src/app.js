@@ -24,7 +24,7 @@ export function createApp({ expressFactory = express, spaIndexPath = null } = {}
   if (process.env.VERCEL) app.set('trust proxy', true);
   app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(',').map((origin) => origin.trim()) ?? 'http://localhost:5173' }));
   const windows = new Map();
-  app.use(['/api/scan', '/api/cv/analyze', '/api/roadmap/generate'], (req, res, next) => {
+  app.use(['/api/scan', '/api/cv/analyze', '/api/roadmap/generate', '/api/notebook-llm/ask', '/api/notebook-llm/extract-pdf'], (req, res, next) => {
     if (req.method !== 'POST') return next();
     const now = Date.now();
     const ip = req.ip ?? req.socket.remoteAddress ?? 'unknown';
@@ -41,12 +41,15 @@ export function createApp({ expressFactory = express, spaIndexPath = null } = {}
   // Keep quota protection ahead of JSON parsing. A base64 encoded CV stays
   // below Vercel's 4.5 MB function payload limit at the 2.8 MB file cap.
   app.use('/api/cv/analyze', expressFactory.json({ limit: '4.1mb' }));
+  app.use('/api/notebook-llm/ask', expressFactory.json({ limit: '256kb' }));
+  app.use('/api/notebook-llm/extract-pdf', expressFactory.raw({ type: 'application/pdf', limit: '2.8mb' }));
   app.use(expressFactory.json({ limit: '32kb' }));
 
   // Vercel packages the built frontend with the Express function. Serve the
   // hashed Vite bundles before the SPA fallback so the browser can load them.
   if (spaIndexPath) {
     app.use(expressFactory.static(path.dirname(spaIndexPath), { index: false }));
+    app.use('/notebook-llm', expressFactory.static(path.resolve(serverDir, '../../notebook-llm/public')));
   }
 
   app.get('/', (_req, res, next) => {

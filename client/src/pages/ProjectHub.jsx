@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Activity, ArrowRight, ArrowUpRight, FileText, Route, Sparkles } from 'lucide-react';
+import { Activity, ArrowRight, ArrowUpRight, BookOpen, FileText, Route, Sparkles } from 'lucide-react';
 
 const projects = [
   {
@@ -29,6 +29,15 @@ const projects = [
     icon: Activity,
     label: 'WEB ANALYSIS TOOL',
   },
+  {
+    number: '04',
+    title: 'Notebook LLM',
+    description: 'Ask questions about class notes and PDFs, then open citations to check the source passages behind each answer.',
+    detail: 'PDFs, notes, and citations',
+    path: '/notebook-llm',
+    icon: BookOpen,
+    label: 'STUDY TOOL',
+  },
 ];
 
 export default function ProjectHub() {
@@ -45,10 +54,10 @@ export default function ProjectHub() {
         <section className="hub-intro">
           <div className="hub-kicker"><span /> PROJECT SHOWCASE</div>
           <div className="hub-intro-grid">
-            <h1>Three tools.<br /><span>One workspace.</span></h1>
+            <h1>Four tools.<br /><span>One workspace.</span></h1>
             <div className="hub-intro-copy">
               <p>Choose a project to get started. Each tool uses AI to turn your input into a practical analysis or plan.</p>
-              <span>CV review&nbsp; / &nbsp;Roadmaps&nbsp; / &nbsp;Website audits</span>
+              <span>CV review&nbsp; / &nbsp;Roadmaps&nbsp; / &nbsp;Website audits&nbsp; / &nbsp;Study notes</span>
             </div>
           </div>
         </section>
@@ -73,7 +82,7 @@ export default function ProjectHub() {
       </main>
       <footer className="hub-footer">
         <span>Applied AI Project Lab</span>
-        <span>CV review · Goal planning · Website analysis</span>
+        <span>CV review · Goal planning · Website analysis · Study notes</span>
       </footer>
     </div>
   );

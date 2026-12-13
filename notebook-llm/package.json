@@ -1,0 +1,9 @@
+{
+  "name": "notebook-llm-study-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A source-grounded notebook assistant for studying",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
