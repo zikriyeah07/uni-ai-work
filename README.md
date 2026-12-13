@@ -10,7 +10,7 @@ The project selector is the root page (`/`). Each tool has its own route and API
 
 ## Requirements and local setup
 
-- Node.js 20–24
+- Node.js 24.x
 - pnpm 11.13.1
 - An OpenRouter API key, a Gemini API key, or both for all three AI tools
 - PageSpeed Insights API key for SiteSense (recommended)
@@ -28,7 +28,7 @@ To build the frontend, run `pnpm build`. To run the server tests, run `pnpm --fi
 
 ## Deploy as one Vercel project
 
-The repository root is the Vercel project root. `vercel.json` builds the React app to `public/` and deploys the root Express entry point as a Node.js Function. Tool pages and same-origin `/api` requests share the same deployment. Import this repository into Vercel with the Root Directory set to the directory containing this README and `vercel.json`; no separate frontend project is needed.
+Leave the Vercel Root Directory empty so the deployment starts at the repository root. `vercel.json` runs `pnpm -w run vercel-build` to build the React app to `public/` and deploys the root Express entry point as a Node.js 24 Function. Tool pages and same-origin `/api` requests share one deployment.
 
 Set these server-side Environment Variables in the Vercel project:
 
