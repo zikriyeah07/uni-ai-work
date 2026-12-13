@@ -27,6 +27,12 @@ router.get('/health', (_req, res) => {
 router.post('/scan', createScan);
 router.post('/cv/analyze', analyzeCv);
 router.post('/roadmap/generate', generateRoadmap);
+router.get('/notebook-llm/health', (_req, res) => {
+  res.json({
+    llmConfigured: Boolean(process.env.NOTEBOOK_LLM_OPENROUTER_API_KEY?.trim()),
+    pdfConfigured: true,
+  });
+});
 router.post('/notebook-llm/ask', async (req, res, next) => {
   try { res.json(await askNotebookQuestion(req.body)); } catch (error) { next(error); }
 });

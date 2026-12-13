@@ -77,9 +77,7 @@ async function checkConnection() {
   try {
     const response = await fetch('/api/notebook-llm/health');
     const status = await response.json();
-    llmConfigured = response.ok && (status.llmConfigured || Boolean(
-      status.services?.opencode || status.services?.openRouter || status.services?.gemini,
-    ));
+    llmConfigured = response.ok && Boolean(status.llmConfigured);
   } catch {
     llmConfigured = false;
   }

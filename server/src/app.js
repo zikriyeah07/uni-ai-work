@@ -17,6 +17,14 @@ try {
 } catch {
   // The server-local env file is optional; Vercel injects project env vars.
 }
+try {
+  const notebookEnv = dotenv.parse(readFileSync(path.resolve(serverDir, '../../notebook-llm/.env')));
+  for (const [key, value] of Object.entries(notebookEnv)) {
+    if (key.startsWith('NOTEBOOK_LLM_') && !process.env[key]?.trim()) process.env[key] = value;
+  }
+} catch {
+  // The Notebook LLM's local env file is optional; hosted deployments use project env vars.
+}
 
 export function createApp({ expressFactory = express, spaIndexPath = null } = {}) {
   const app = expressFactory();

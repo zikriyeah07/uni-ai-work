@@ -25,7 +25,7 @@ try {
     }
   }
 } catch { /* A local .env file is optional. */ }
-const port = Number(process.env.PORT || 3000);
+const port = Number(process.env.NOTEBOOK_LLM_PORT || 3000);
 
 function sendJson(response, status, payload) {
   response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -54,7 +54,7 @@ async function readBuffer(request, maxBytes) {
 
 function extractPdfText(pdfBuffer) {
   return new Promise((resolveText, reject) => {
-    const command = process.env.PDFTOTEXT_PATH || 'pdftotext';
+    const command = process.env.NOTEBOOK_LLM_PDFTOTEXT_PATH || 'pdftotext';
     const child = spawn(command, ['-nopgbrk', '-enc', 'UTF-8', '-', '-']);
     const chunks = [];
     let size = 0;
@@ -94,7 +94,7 @@ const server = createServer(async (request, response) => {
 
   if (request.method === 'GET' && url.pathname === '/api/notebook-llm/health') {
     sendJson(response, 200, {
-      llmConfigured: Boolean(process.env.OPENAI_API_KEY),
+      llmConfigured: Boolean(process.env.NOTEBOOK_LLM_OPENROUTER_API_KEY),
       pdfConfigured: true,
     });
     return;
@@ -118,7 +118,7 @@ const server = createServer(async (request, response) => {
   }
 
   if (request.method === 'POST' && url.pathname === '/api/notebook-llm/ask') {
-    if (!process.env.OPENAI_API_KEY) {
+    if (!process.env.NOTEBOOK_LLM_OPENROUTER_API_KEY) {
       sendJson(response, 503, { error: 'Model access is not configured.' });
       return;
     }
@@ -133,15 +133,20 @@ const server = createServer(async (request, response) => {
       const sourceContext = passages.map(({ ref, title, text }) =>
         `[${String(ref).slice(0, 12)}] ${String(title).slice(0, 200)}\n${String(text).slice(0, 8_000)}`
       ).join('\n\n');
-      const baseUrl = (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
+      const baseUrl = (process.env.NOTEBOOK_LLM_OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/$/, '');
+      const model = process.env.NOTEBOOK_LLM_OPENROUTER_MODEL || 'openrouter/free';
+      if (model !== 'openrouter/free' && !/:free$/i.test(model)) {
+        sendJson(response, 503, { error: 'Notebook LLM model must be openrouter/free or a model ID ending in :free.' });
+        return;
+      }
       const upstream = await fetch(`${baseUrl}/chat/completions`, {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+          Authorization: `Bearer ${process.env.NOTEBOOK_LLM_OPENROUTER_API_KEY}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+          model,
           temperature: 0.2,
           messages: [
             {
